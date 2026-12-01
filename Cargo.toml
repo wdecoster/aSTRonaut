@@ -14,7 +14,7 @@ path = "src/main.rs"
 clap = { version = "4", features = ["derive"] }
 anyhow = "1"
 flate2 = "1"
-noodles-vcf = "0.95"
+noodles-vcf = "0.97"
 kuva = { version = "0.6", features = ["png", "pdf"] }
 
 [profile.release]
