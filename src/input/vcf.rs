@@ -86,7 +86,8 @@ pub fn parse_vcf(path: &str, args: &Args, name: Option<&str>) -> Result<Vec<Repe
         // Alternate alleles.
         let mut alts: Vec<String> = Vec::new();
         for alt in record.alternate_bases().iter() {
-            alts.push(alt?.to_string());
+            // A missing allele (".") keeps its place, so genotype indices stay valid.
+            alts.push(alt?.unwrap_or(".").to_string());
         }
 
         // Genotype of the (single) sample: first two allele positions.
